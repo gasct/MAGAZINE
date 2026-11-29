@@ -404,10 +404,10 @@ footer{margin-top:80px;padding:55px 6%;border-top:1px solid var(--line);backgrou
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
-    initializeFirestore,
+    getFirestore,
     collection,
-    onSnapshot
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+    getDocs
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-lite.js";
 
 
 /* =====================================================
@@ -425,9 +425,8 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 
-const db = initializeFirestore(app, {
-    experimentalAutoDetectLongPolling: true
-});
+/* Firestore Lite (plain HTTPS) + database ID "default" */
+const db = getFirestore(app, "default");
 
 
 /* =====================================================
@@ -468,29 +467,39 @@ function sortMagazines(list){
 
 
 /* =====================================================
-   LOAD FROM FIRESTORE (live updates)
+   LOAD FROM FIRESTORE (auto refresh every 60s)
 ===================================================== */
 
-onSnapshot(
-    collection(db, "magazine_editions"),
+async function loadMagazines(){
 
-    (snapshot) => {
+    try{
+        const snapshot = await getDocs(collection(db, "magazine_editions"));
+
         magazines = sortMagazines(
             snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
         );
+
         renderFeatured();
         applySearch();
-    },
-
-    (error) => {
-        console.error("MAGAZINE LOAD ERROR:", error);
-        grid.innerHTML = `
-            <div class="empty">
-                Unable to load magazines right now.<br>
-                <small>${esc(error.code || error.message)}</small>
-            </div>`;
     }
-);
+
+    catch(error){
+        console.error("MAGAZINE LOAD ERROR:", error);
+
+        if(!magazines.length){
+            grid.innerHTML = `
+                <div class="empty">
+                    Unable to load magazines right now.<br>
+                    <small>${esc(error.code || error.message)}</small>
+                </div>`;
+        }
+    }
+}
+
+loadMagazines();
+
+/* refresh every 60 seconds so new admin entries appear */
+setInterval(loadMagazines, 60000);
 
 
 /* =====================================================
