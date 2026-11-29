@@ -24,17 +24,8 @@
     --line:rgba(255,255,255,.09);
     --shadow:0 25px 80px rgba(0,0,0,.55);
 }
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
 body{
     background:
         radial-gradient(circle at 20% 10%,rgba(155,92,255,.13),transparent 25%),
@@ -44,886 +35,198 @@ body{
     font-family:Inter,sans-serif;
     overflow-x:hidden;
 }
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;}
 
-a{
-    color:inherit;
-    text-decoration:none;
-}
-
-button{
-    font-family:inherit;
-}
-
-/* ================= HEADER ================= */
-
+/* HEADER */
 header{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:78px;
-    z-index:1000;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
+    position:fixed;top:0;left:0;width:100%;height:78px;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
     padding:0 6%;
     background:rgba(5,5,7,.72);
     backdrop-filter:blur(18px);
     border-bottom:1px solid var(--line);
 }
-
-.logo{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-family:"Space Grotesk",sans-serif;
-    font-weight:800;
-    letter-spacing:.5px;
-}
-
+.logo{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk",sans-serif;font-weight:800;letter-spacing:.5px;}
 .logo-mark{
-    width:38px;
-    height:38px;
-    border-radius:12px;
-    display:grid;
-    place-items:center;
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
     background:linear-gradient(135deg,var(--purple),var(--purple2));
-    box-shadow:
-        0 0 25px rgba(155,92,255,.45),
-        inset 0 0 15px rgba(255,255,255,.12);
+    box-shadow:0 0 25px rgba(155,92,255,.45),inset 0 0 15px rgba(255,255,255,.12);
     font-weight:900;
 }
+.logo-text span{color:var(--purple3);}
+nav{display:flex;align-items:center;gap:30px;}
+nav a{color:#b9b9c4;font-size:13px;font-weight:600;transition:.3s;}
+nav a:hover{color:#fff;}
+.nav-btn{padding:10px 17px;border:1px solid rgba(155,92,255,.35);border-radius:10px;background:rgba(155,92,255,.08);}
 
-.logo-text span{
-    color:var(--purple3);
-}
-
-nav{
-    display:flex;
-    align-items:center;
-    gap:30px;
-}
-
-nav a{
-    color:#b9b9c4;
-    font-size:13px;
-    font-weight:600;
-    transition:.3s;
-}
-
-nav a:hover{
-    color:#fff;
-}
-
-.nav-btn{
-    padding:10px 17px;
-    border:1px solid rgba(155,92,255,.35);
-    border-radius:10px;
-    background:rgba(155,92,255,.08);
-}
-
-/* ================= HERO ================= */
-
+/* HERO */
 .hero{
-    min-height:720px;
-    padding:170px 6% 90px;
-    position:relative;
-    display:grid;
-    grid-template-columns:1.05fr .95fr;
-    gap:70px;
-    align-items:center;
-    overflow:hidden;
+    min-height:720px;padding:170px 6% 90px;position:relative;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center;overflow:hidden;
 }
+.hero::before{content:"";position:absolute;width:550px;height:550px;background:rgba(155,92,255,.13);filter:blur(130px);border-radius:50%;left:-180px;top:50px;}
+.hero::after{content:"";position:absolute;width:500px;height:500px;background:rgba(109,40,217,.12);filter:blur(130px);border-radius:50%;right:-150px;top:120px;}
+.hero-content{position:relative;z-index:2;}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--purple3);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;}
+.eyebrow::before{content:"";width:30px;height:1px;background:var(--purple);box-shadow:0 0 10px var(--purple);}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(55px,7vw,100px);line-height:.92;letter-spacing:-4px;max-width:850px;}
+.hero h1 span{color:transparent;background:linear-gradient(120deg,#fff,var(--purple3),var(--purple));-webkit-background-clip:text;background-clip:text;}
+.hero p{margin-top:28px;max-width:590px;color:var(--muted);line-height:1.8;font-size:15px;}
+.hero-buttons{display:flex;gap:13px;margin-top:35px;flex-wrap:wrap;}
+.btn{border:none;cursor:pointer;padding:14px 22px;border-radius:12px;font-size:13px;font-weight:800;transition:.3s;display:inline-block;}
+.btn-primary{color:#fff;background:linear-gradient(135deg,var(--purple),var(--purple2));box-shadow:0 10px 35px rgba(155,92,255,.28);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 45px rgba(155,92,255,.4);}
+.btn-outline{color:#fff;background:rgba(255,255,255,.04);border:1px solid var(--line);}
+.btn-outline:hover{border-color:rgba(155,92,255,.5);background:rgba(155,92,255,.08);}
 
-.hero::before{
-    content:"";
-    position:absolute;
-    width:550px;
-    height:550px;
-    background:rgba(155,92,255,.13);
-    filter:blur(130px);
-    border-radius:50%;
-    left:-180px;
-    top:50px;
-}
-
-.hero::after{
-    content:"";
-    position:absolute;
-    width:500px;
-    height:500px;
-    background:rgba(109,40,217,.12);
-    filter:blur(130px);
-    border-radius:50%;
-    right:-150px;
-    top:120px;
-}
-
-.hero-content{
-    position:relative;
-    z-index:2;
-}
-
-.eyebrow{
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-    color:var(--purple3);
-    font-size:12px;
-    font-weight:800;
-    letter-spacing:3px;
-    text-transform:uppercase;
-    margin-bottom:20px;
-}
-
-.eyebrow::before{
-    content:"";
-    width:30px;
-    height:1px;
-    background:var(--purple);
-    box-shadow:0 0 10px var(--purple);
-}
-
-.hero h1{
-    font-family:"Playfair Display",serif;
-    font-size:clamp(55px,7vw,100px);
-    line-height:.92;
-    letter-spacing:-4px;
-    max-width:850px;
-}
-
-.hero h1 span{
-    color:transparent;
-    background:linear-gradient(
-        120deg,
-        #fff,
-        var(--purple3),
-        var(--purple)
-    );
-    -webkit-background-clip:text;
-    background-clip:text;
-}
-
-.hero p{
-    margin-top:28px;
-    max-width:590px;
-    color:var(--muted);
-    line-height:1.8;
-    font-size:15px;
-}
-
-.hero-buttons{
-    display:flex;
-    gap:13px;
-    margin-top:35px;
-    flex-wrap:wrap;
-}
-
-.btn{
-    border:none;
-    cursor:pointer;
-    padding:14px 22px;
-    border-radius:12px;
-    font-size:13px;
-    font-weight:800;
-    transition:.3s;
-}
-
-.btn-primary{
-    color:#fff;
-    background:linear-gradient(135deg,var(--purple),var(--purple2));
-    box-shadow:0 10px 35px rgba(155,92,255,.28);
-}
-
-.btn-primary:hover{
-    transform:translateY(-3px);
-    box-shadow:0 15px 45px rgba(155,92,255,.4);
-}
-
-.btn-outline{
-    color:#fff;
-    background:rgba(255,255,255,.04);
-    border:1px solid var(--line);
-}
-
-.btn-outline:hover{
-    border-color:rgba(155,92,255,.5);
-    background:rgba(155,92,255,.08);
-}
-
-/* ================= HERO COVER ================= */
-
-.hero-cover{
-    position:relative;
-    z-index:2;
-    display:flex;
-    justify-content:center;
-    perspective:1200px;
-}
-
-.cover-wrap{
-    width:min(350px,80vw);
-    transform:rotateY(-10deg) rotateX(2deg);
-    transition:.5s;
-    filter:drop-shadow(0 35px 45px rgba(0,0,0,.65));
-}
-
-.cover-wrap:hover{
-    transform:rotateY(0deg) translateY(-10px);
-}
-
+/* HERO COVER */
+.hero-cover{position:relative;z-index:2;display:flex;justify-content:center;perspective:1200px;}
+.cover-wrap{width:min(350px,80vw);transform:rotateY(-10deg) rotateX(2deg);transition:.5s;filter:drop-shadow(0 35px 45px rgba(0,0,0,.65));}
+.cover-wrap:hover{transform:rotateY(0deg) translateY(-10px);}
 .mag-cover{
-    position:relative;
-    width:100%;
-    aspect-ratio:3/4;
-    overflow:hidden;
-    border-radius:4px;
-    background:
-        linear-gradient(145deg,rgba(155,92,255,.25),rgba(0,0,0,.2)),
-        #15101e;
+    position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:4px;
+    background:linear-gradient(145deg,rgba(155,92,255,.25),rgba(0,0,0,.2)),#15101e;
     border:1px solid rgba(255,255,255,.14);
 }
-
-.mag-cover img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-}
-
+.mag-cover img{width:100%;height:100%;object-fit:cover;display:block;}
 .cover-overlay{
-    position:absolute;
-    inset:0;
-    padding:25px;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    background:
-        linear-gradient(to bottom,rgba(0,0,0,.6),transparent 35%,transparent 60%,rgba(0,0,0,.75));
+    position:absolute;inset:0;padding:25px;display:flex;flex-direction:column;justify-content:space-between;
+    background:linear-gradient(to bottom,rgba(0,0,0,.6),transparent 35%,transparent 60%,rgba(0,0,0,.75));
 }
+.cover-brand{font-family:"Space Grotesk",sans-serif;font-size:13px;letter-spacing:4px;font-weight:800;}
+.cover-title{font-family:"Playfair Display",serif;font-size:42px;line-height:1;font-weight:800;}
+.cover-date{font-size:11px;letter-spacing:2px;color:#ddd;}
 
-.cover-brand{
-    font-family:"Space Grotesk",sans-serif;
-    font-size:13px;
-    letter-spacing:4px;
-    font-weight:800;
-}
+/* SECTION */
+section{padding:100px 6%;}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:45px;}
+.section-label{color:var(--purple3);text-transform:uppercase;font-size:11px;letter-spacing:3px;font-weight:800;margin-bottom:10px;}
+.section-title{font-family:"Playfair Display",serif;font-size:clamp(35px,5vw,58px);line-height:1;}
+.section-desc{color:var(--muted);max-width:430px;font-size:13px;line-height:1.7;}
 
-.cover-title{
-    font-family:"Playfair Display",serif;
-    font-size:42px;
-    line-height:1;
-    font-weight:800;
-}
-
-.cover-date{
-    font-size:11px;
-    letter-spacing:2px;
-    color:#ddd;
-}
-
-/* ================= SECTION ================= */
-
-section{
-    padding:100px 6%;
-}
-
-.section-head{
-    display:flex;
-    align-items:end;
-    justify-content:space-between;
-    gap:20px;
-    margin-bottom:45px;
-}
-
-.section-label{
-    color:var(--purple3);
-    text-transform:uppercase;
-    font-size:11px;
-    letter-spacing:3px;
-    font-weight:800;
-    margin-bottom:10px;
-}
-
-.section-title{
-    font-family:"Playfair Display",serif;
-    font-size:clamp(35px,5vw,58px);
-    line-height:1;
-}
-
-.section-desc{
-    color:var(--muted);
-    max-width:430px;
-    font-size:13px;
-    line-height:1.7;
-}
-
-/* ================= FEATURED ================= */
-
-.featured{
-    position:relative;
-}
-
+/* FEATURED */
+.featured{position:relative;}
 .featured-box{
-    min-height:450px;
-    display:grid;
-    grid-template-columns:280px 1fr;
-    gap:55px;
-    align-items:center;
-    padding:55px;
-    background:
-        linear-gradient(135deg,rgba(155,92,255,.10),rgba(255,255,255,.025)),
-        var(--card);
-    border:1px solid var(--line);
-    border-radius:25px;
-    box-shadow:var(--shadow);
-    overflow:hidden;
-    position:relative;
+    min-height:450px;display:grid;grid-template-columns:280px 1fr;gap:55px;align-items:center;padding:55px;
+    background:linear-gradient(135deg,rgba(155,92,255,.10),rgba(255,255,255,.025)),var(--card);
+    border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow);overflow:hidden;position:relative;
 }
+.featured-box::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(155,92,255,.15);filter:blur(90px);right:-100px;top:-100px;}
+.featured-cover{width:260px;aspect-ratio:3/4;position:relative;z-index:2;overflow:hidden;border-radius:5px;box-shadow:0 25px 45px rgba(0,0,0,.5);}
+.featured-cover img{width:100%;height:100%;object-fit:cover;}
+.featured-info{position:relative;z-index:2;}
+.badge{display:inline-block;padding:7px 12px;border-radius:50px;background:rgba(155,92,255,.12);border:1px solid rgba(155,92,255,.28);color:var(--purple3);font-size:10px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase;}
+.featured-info h3{margin-top:20px;font-family:"Playfair Display",serif;font-size:45px;}
+.featured-info p{margin-top:18px;color:var(--muted);line-height:1.8;max-width:650px;}
+.meta{display:flex;gap:25px;margin-top:20px;color:#858592;font-size:12px;}
+.featured-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;}
 
-.featured-box::before{
-    content:"";
-    position:absolute;
-    width:300px;
-    height:300px;
-    border-radius:50%;
-    background:rgba(155,92,255,.15);
-    filter:blur(90px);
-    right:-100px;
-    top:-100px;
-}
-
-.featured-cover{
-    width:260px;
-    aspect-ratio:3/4;
-    position:relative;
-    z-index:2;
-    overflow:hidden;
-    border-radius:5px;
-    box-shadow:0 25px 45px rgba(0,0,0,.5);
-}
-
-.featured-cover img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.featured-info{
-    position:relative;
-    z-index:2;
-}
-
-.badge{
-    display:inline-block;
-    padding:7px 12px;
-    border-radius:50px;
-    background:rgba(155,92,255,.12);
-    border:1px solid rgba(155,92,255,.28);
-    color:var(--purple3);
-    font-size:10px;
-    letter-spacing:1.5px;
-    font-weight:800;
-    text-transform:uppercase;
-}
-
-.featured-info h3{
-    margin-top:20px;
-    font-family:"Playfair Display",serif;
-    font-size:45px;
-}
-
-.featured-info p{
-    margin-top:18px;
-    color:var(--muted);
-    line-height:1.8;
-    max-width:650px;
-}
-
-.meta{
-    display:flex;
-    gap:25px;
-    margin-top:20px;
-    color:#858592;
-    font-size:12px;
-}
-
-.featured-actions{
-    display:flex;
-    gap:12px;
-    margin-top:30px;
-    flex-wrap:wrap;
-}
-
-/* ================= SEARCH ================= */
-
-.search-area{
-    display:flex;
-    gap:12px;
-    margin-bottom:35px;
-}
-
-.search-box{
-    width:100%;
-    max-width:500px;
-    position:relative;
-}
-
+/* SEARCH */
+.search-area{display:flex;gap:12px;margin-bottom:35px;}
+.search-box{width:100%;max-width:500px;position:relative;}
 .search-box input{
-    width:100%;
-    padding:16px 18px;
-    padding-left:45px;
-    background:rgba(255,255,255,.035);
-    border:1px solid var(--line);
-    border-radius:13px;
-    outline:none;
-    color:#fff;
-    font-family:inherit;
+    width:100%;padding:16px 18px;padding-left:45px;background:rgba(255,255,255,.035);
+    border:1px solid var(--line);border-radius:13px;outline:none;color:#fff;font-family:inherit;
 }
+.search-box input:focus{border-color:rgba(155,92,255,.55);box-shadow:0 0 0 3px rgba(155,92,255,.08);}
+.search-icon{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:#777784;}
 
-.search-box input:focus{
-    border-color:rgba(155,92,255,.55);
-    box-shadow:0 0 0 3px rgba(155,92,255,.08);
-}
-
-.search-icon{
-    position:absolute;
-    left:17px;
-    top:50%;
-    transform:translateY(-50%);
-    color:#777784;
-}
-
-/* ================= MAGAZINE GRID ================= */
-
-.magazine-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:25px;
-}
-
-.mag-card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:18px;
-    overflow:hidden;
-    transition:.4s;
-    position:relative;
-}
-
-.mag-card:hover{
-    transform:translateY(-9px);
-    border-color:rgba(155,92,255,.38);
-    box-shadow:
-        0 25px 60px rgba(0,0,0,.5),
-        0 0 35px rgba(155,92,255,.08);
-}
-
-.card-cover{
-    position:relative;
-    aspect-ratio:3/4;
-    overflow:hidden;
-    background:#15151c;
-}
-
-.card-cover img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition:.5s;
-}
-
-.mag-card:hover .card-cover img{
-    transform:scale(1.045);
-}
-
-.issue{
-    position:absolute;
-    top:12px;
-    left:12px;
-    padding:6px 9px;
-    border-radius:6px;
-    background:rgba(0,0,0,.72);
-    backdrop-filter:blur(10px);
-    font-size:9px;
-    letter-spacing:1px;
-    font-weight:800;
-}
-
-.card-body{
-    padding:18px;
-}
-
-.card-body h3{
-    font-family:"Playfair Display",serif;
-    font-size:22px;
-}
-
-.card-body p{
-    color:#888895;
-    font-size:11px;
-    margin-top:7px;
-}
-
-.card-actions{
-    display:flex;
-    gap:8px;
-    margin-top:17px;
-}
-
+/* GRID */
+.magazine-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;}
+.mag-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.4s;position:relative;}
+.mag-card:hover{transform:translateY(-9px);border-color:rgba(155,92,255,.38);box-shadow:0 25px 60px rgba(0,0,0,.5),0 0 35px rgba(155,92,255,.08);}
+.card-cover{position:relative;aspect-ratio:3/4;overflow:hidden;background:#15151c;}
+.card-cover img{width:100%;height:100%;object-fit:cover;transition:.5s;}
+.mag-card:hover .card-cover img{transform:scale(1.045);}
+.issue{position:absolute;top:12px;left:12px;padding:6px 9px;border-radius:6px;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);font-size:9px;letter-spacing:1px;font-weight:800;}
+.card-body{padding:18px;}
+.card-body h3{font-family:"Playfair Display",serif;font-size:22px;}
+.card-body p{color:#888895;font-size:11px;margin-top:7px;}
+.card-actions{display:flex;gap:8px;margin-top:17px;}
 .small-btn{
-    flex:1;
-    border:none;
-    cursor:pointer;
-    padding:10px 8px;
-    border-radius:9px;
-    font-size:10px;
-    font-weight:800;
-    color:#fff;
-    background:rgba(255,255,255,.055);
-    border:1px solid var(--line);
-    transition:.3s;
+    flex:1;border:none;cursor:pointer;padding:10px 8px;border-radius:9px;font-size:10px;font-weight:800;color:#fff;
+    background:rgba(255,255,255,.055);border:1px solid var(--line);transition:.3s;text-align:center;
 }
+.small-btn:hover{background:rgba(155,92,255,.15);border-color:rgba(155,92,255,.35);}
+.small-btn.primary{background:linear-gradient(135deg,var(--purple),var(--purple2));border:none;}
 
-.small-btn:hover{
-    background:rgba(155,92,255,.15);
-    border-color:rgba(155,92,255,.35);
-}
+/* EMPTY */
+.empty{grid-column:1/-1;text-align:center;padding:80px 20px;border:1px dashed rgba(255,255,255,.12);border-radius:18px;color:#73737e;}
 
-.small-btn.primary{
-    background:linear-gradient(135deg,var(--purple),var(--purple2));
-    border:none;
-}
-
-/* ================= EMPTY ================= */
-
-.empty{
-    grid-column:1/-1;
-    text-align:center;
-    padding:80px 20px;
-    border:1px dashed rgba(255,255,255,.12);
-    border-radius:18px;
-    color:#73737e;
-}
-
-/* ================= DIGITAL COPY ================= */
-
-.digital{
-    padding-top:40px;
-}
-
+/* DIGITAL */
+.digital{padding-top:40px;}
 .digital-box{
-    position:relative;
-    overflow:hidden;
-    border-radius:25px;
-    padding:65px;
-    text-align:center;
-    background:
-        radial-gradient(circle at 50% 0%,rgba(155,92,255,.2),transparent 55%),
-        var(--card);
+    position:relative;overflow:hidden;border-radius:25px;padding:65px;text-align:center;
+    background:radial-gradient(circle at 50% 0%,rgba(155,92,255,.2),transparent 55%),var(--card);
     border:1px solid var(--line);
 }
+.digital-box h2{font-family:"Playfair Display",serif;font-size:clamp(35px,5vw,60px);}
+.digital-box p{max-width:600px;margin:15px auto 28px;color:var(--muted);line-height:1.8;font-size:13px;}
 
-.digital-box h2{
-    font-family:"Playfair Display",serif;
-    font-size:clamp(35px,5vw,60px);
-}
+/* FOOTER */
+footer{margin-top:80px;padding:55px 6%;border-top:1px solid var(--line);background:#030304;}
+.footer-inner{display:flex;justify-content:space-between;gap:30px;align-items:center;}
+.footer-title{font-family:"Playfair Display",serif;font-size:25px;}
+.footer-text{color:#6f6f7a;font-size:11px;margin-top:7px;}
+.footer-right{color:#686873;font-size:11px;}
 
-.digital-box p{
-    max-width:600px;
-    margin:15px auto 28px;
-    color:var(--muted);
-    line-height:1.8;
-    font-size:13px;
-}
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.82);backdrop-filter:blur(15px);}
+.modal.show{display:flex;}
+.modal-box{width:min(850px,100%);max-height:90vh;overflow:auto;background:#0d0d12;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 40px 100px rgba(0,0,0,.8);position:relative;}
+.close{position:absolute;right:18px;top:18px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font-size:18px;}
+.modal-content{display:grid;grid-template-columns:260px 1fr;gap:35px;align-items:start;}
+.modal-cover{width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:5px;}
+.modal-cover img{width:100%;height:100%;object-fit:cover;}
+.modal-info{padding-top:15px;}
+.modal-info .badge{margin-bottom:15px;}
+.modal-info h2{font-family:"Playfair Display",serif;font-size:40px;}
+.modal-info p{color:var(--muted);line-height:1.8;font-size:13px;margin-top:15px;}
+.modal-buttons{display:flex;gap:10px;margin-top:25px;flex-wrap:wrap;}
 
-/* ================= FOOTER ================= */
+/* ANIMATION */
+.reveal{opacity:0;transform:translateY(25px);animation:reveal .8s ease forwards;}
+@keyframes reveal{to{opacity:1;transform:translateY(0);}}
 
-footer{
-    margin-top:80px;
-    padding:55px 6%;
-    border-top:1px solid var(--line);
-    background:#030304;
-}
-
-.footer-inner{
-    display:flex;
-    justify-content:space-between;
-    gap:30px;
-    align-items:center;
-}
-
-.footer-title{
-    font-family:"Playfair Display",serif;
-    font-size:25px;
-}
-
-.footer-text{
-    color:#6f6f7a;
-    font-size:11px;
-    margin-top:7px;
-}
-
-.footer-right{
-    color:#686873;
-    font-size:11px;
-}
-
-/* ================= MODAL ================= */
-
-.modal{
-    position:fixed;
-    inset:0;
-    z-index:2000;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    background:rgba(0,0,0,.82);
-    backdrop-filter:blur(15px);
-}
-
-.modal.show{
-    display:flex;
-}
-
-.modal-box{
-    width:min(850px,100%);
-    max-height:90vh;
-    overflow:auto;
-    background:#0d0d12;
-    border:1px solid var(--line);
-    border-radius:22px;
-    padding:30px;
-    box-shadow:0 40px 100px rgba(0,0,0,.8);
-    position:relative;
-}
-
-.close{
-    position:absolute;
-    right:18px;
-    top:18px;
-    width:38px;
-    height:38px;
-    border-radius:50%;
-    border:1px solid var(--line);
-    background:rgba(255,255,255,.05);
-    color:#fff;
-    cursor:pointer;
-    font-size:18px;
-}
-
-.modal-content{
-    display:grid;
-    grid-template-columns:260px 1fr;
-    gap:35px;
-    align-items:start;
-}
-
-.modal-cover{
-    width:100%;
-    aspect-ratio:3/4;
-    overflow:hidden;
-    border-radius:5px;
-}
-
-.modal-cover img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.modal-info{
-    padding-top:15px;
-}
-
-.modal-info .badge{
-    margin-bottom:15px;
-}
-
-.modal-info h2{
-    font-family:"Playfair Display",serif;
-    font-size:40px;
-}
-
-.modal-info p{
-    color:var(--muted);
-    line-height:1.8;
-    font-size:13px;
-    margin-top:15px;
-}
-
-.modal-buttons{
-    display:flex;
-    gap:10px;
-    margin-top:25px;
-    flex-wrap:wrap;
-}
-
-/* ================= ANIMATION ================= */
-
-.reveal{
-    opacity:0;
-    transform:translateY(25px);
-    animation:reveal .8s ease forwards;
-}
-
-@keyframes reveal{
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-/* ================= RESPONSIVE ================= */
-
+/* RESPONSIVE */
 @media(max-width:1050px){
-
-    .magazine-grid{
-        grid-template-columns:repeat(3,1fr);
-    }
-
-    .hero{
-        grid-template-columns:1fr;
-        text-align:center;
-    }
-
-    .hero-content p{
-        margin-left:auto;
-        margin-right:auto;
-    }
-
-    .hero-buttons{
-        justify-content:center;
-    }
-
-    .hero-cover{
-        margin-top:20px;
-    }
-
-    .eyebrow{
-        justify-content:center;
-    }
+    .magazine-grid{grid-template-columns:repeat(3,1fr);}
+    .hero{grid-template-columns:1fr;text-align:center;}
+    .hero-content p{margin-left:auto;margin-right:auto;}
+    .hero-buttons{justify-content:center;}
+    .hero-cover{margin-top:20px;}
+    .eyebrow{justify-content:center;}
 }
-
 @media(max-width:800px){
-
-    header{
-        height:68px;
-        padding:0 5%;
-    }
-
-    nav{
-        display:none;
-    }
-
-    .hero{
-        padding:125px 5% 70px;
-        min-height:auto;
-    }
-
-    .hero h1{
-        font-size:55px;
-        letter-spacing:-2px;
-    }
-
-    section{
-        padding:75px 5%;
-    }
-
-    .featured-box{
-        grid-template-columns:1fr;
-        padding:30px;
-        text-align:center;
-    }
-
-    .featured-cover{
-        width:230px;
-        margin:auto;
-    }
-
-    .featured-info p{
-        margin-left:auto;
-        margin-right:auto;
-    }
-
-    .featured-actions{
-        justify-content:center;
-    }
-
-    .meta{
-        justify-content:center;
-    }
-
-    .magazine-grid{
-        grid-template-columns:repeat(2,1fr);
-        gap:15px;
-    }
-
-    .modal-content{
-        grid-template-columns:1fr;
-    }
-
-    .modal-cover{
-        width:190px;
-        margin:auto;
-    }
-
-    .modal-info{
-        text-align:center;
-    }
-
-    .modal-buttons{
-        justify-content:center;
-    }
-
-    .footer-inner{
-        flex-direction:column;
-        text-align:center;
-    }
+    header{height:68px;padding:0 5%;}
+    nav{display:none;}
+    .hero{padding:125px 5% 70px;min-height:auto;}
+    .hero h1{font-size:55px;letter-spacing:-2px;}
+    section{padding:75px 5%;}
+    .featured-box{grid-template-columns:1fr;padding:30px;text-align:center;}
+    .featured-cover{width:230px;margin:auto;}
+    .featured-info p{margin-left:auto;margin-right:auto;}
+    .featured-actions{justify-content:center;}
+    .meta{justify-content:center;}
+    .magazine-grid{grid-template-columns:repeat(2,1fr);gap:15px;}
+    .modal-content{grid-template-columns:1fr;}
+    .modal-cover{width:190px;margin:auto;}
+    .modal-info{text-align:center;}
+    .modal-buttons{justify-content:center;}
+    .footer-inner{flex-direction:column;text-align:center;}
 }
-
 @media(max-width:480px){
-
-    .hero h1{
-        font-size:45px;
-    }
-
-    .cover-wrap{
-        width:270px;
-    }
-
-    .section-title{
-        font-size:38px;
-    }
-
-    .section-head{
-        display:block;
-    }
-
-    .section-desc{
-        margin-top:15px;
-    }
-
-    .magazine-grid{
-        grid-template-columns:1fr 1fr;
-    }
-
-    .card-body{
-        padding:12px;
-    }
-
-    .card-body h3{
-        font-size:18px;
-    }
-
-    .card-actions{
-        flex-direction:column;
-    }
-
-    .digital-box{
-        padding:40px 20px;
-    }
+    .hero h1{font-size:45px;}
+    .cover-wrap{width:270px;}
+    .section-title{font-size:38px;}
+    .section-head{display:block;}
+    .section-desc{margin-top:15px;}
+    .magazine-grid{grid-template-columns:1fr 1fr;}
+    .card-body{padding:12px;}
+    .card-body h3{font-size:18px;}
+    .card-actions{flex-direction:column;}
+    .digital-box{padding:40px 20px;}
 }
 </style>
 </head>
@@ -931,714 +234,397 @@ footer{
 <body>
 
 <!-- ================= HEADER ================= -->
-
 <header>
-
     <a href="#" class="logo">
         <div class="logo-mark">M</div>
-        <div class="logo-text">
-            MAG<span>AZINE</span>
-        </div>
+        <div class="logo-text">MAG<span>AZINE</span></div>
     </a>
-
     <nav>
         <a href="#featured">Featured</a>
         <a href="#editions">Editions</a>
         <a href="#digital">Digital Copy</a>
         <a href="index.html" class="nav-btn">Main Website</a>
     </nav>
-
 </header>
 
-
 <!-- ================= HERO ================= -->
-
 <section class="hero">
 
     <div class="hero-content reveal">
-
-        <div class="eyebrow">
-            DIGITAL MAGAZINE ARCHIVE
-        </div>
-
-        <h1>
-            Stories that
-            <span>stay.</span>
-        </h1>
-
+        <div class="eyebrow">DIGITAL MAGAZINE ARCHIVE</div>
+        <h1>Stories that <span>stay.</span></h1>
         <p>
             Explore the complete digital magazine collection.
             Discover campus stories, creative work, ideas,
             events and memorable moments — all in one premium archive.
         </p>
-
         <div class="hero-buttons">
-
-            <a href="#editions" class="btn btn-primary">
-                Explore Editions
-            </a>
-
-            <a href="#digital" class="btn btn-outline">
-                Digital Copy
-            </a>
-
+            <a href="#editions" class="btn btn-primary">Explore Editions</a>
+            <a href="#digital" class="btn btn-outline">Digital Copy</a>
         </div>
-
     </div>
-
-
-    <!-- HERO COVER -->
 
     <div class="hero-cover reveal">
-
         <div class="cover-wrap">
-
             <div class="mag-cover">
-
-                <!-- CHANGE FEATURED COVER IMAGE HERE -->
                 <img
+                    id="heroImage"
                     src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=900&q=90"
                     alt="Featured Magazine">
-
                 <div class="cover-overlay">
-
-                    <div class="cover-brand">
-                        CAMPUS MAGAZINE
-                    </div>
-
+                    <div class="cover-brand">CAMPUS MAGAZINE</div>
                     <div>
-
-                        <div class="cover-title">
-                            THE<br>
-                            NEXT<br>
-                            CHAPTER
-                        </div>
-
-                        <div class="cover-date">
-                            2026 EDITION
-                        </div>
-
+                        <div class="cover-title" id="heroTitle">THE<br>NEXT<br>CHAPTER</div>
+                        <div class="cover-date" id="heroDate">LATEST EDITION</div>
                     </div>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
 </section>
-
 
 <!-- ================= FEATURED ================= -->
-
-<section id="featured" class="featured">
+<section id="featured" class="featured" style="display:none">
 
     <div class="section-head">
-
         <div>
-            <div class="section-label">
-                Latest Issue
-            </div>
-
-            <h2 class="section-title">
-                Featured Magazine
-            </h2>
+            <div class="section-label">Latest Issue</div>
+            <h2 class="section-title">Featured Magazine</h2>
         </div>
-
-        <p class="section-desc">
-            The latest publication from the campus magazine archive.
-        </p>
-
+        <p class="section-desc">The latest publication from the campus magazine archive.</p>
     </div>
 
-
     <div class="featured-box">
-
         <div class="featured-cover">
-
-            <!-- FEATURED COVER -->
-            <img
-                src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=700&q=90"
-                alt="Magazine Cover">
-
+            <img id="featImage" src="" alt="Magazine Cover">
         </div>
-
 
         <div class="featured-info">
-
-            <span class="badge">
-                Latest Issue
-            </span>
-
-            <h3>
-                The Next Chapter
-            </h3>
-
+            <span class="badge">Latest Issue</span>
+            <h3 id="featTitle"></h3>
             <div class="meta">
-                <span>2026</span>
-                <span>Volume 04</span>
+                <span id="featYear"></span>
+                <span id="featVolume"></span>
                 <span>Digital Edition</span>
             </div>
-
-            <p>
-                A curated collection of campus stories, student voices,
-                creative writing, photography and memorable moments.
-            </p>
-
+            <p id="featDesc"></p>
             <div class="featured-actions">
-
-                <!-- CHANGE PDF LINK HERE -->
-
-                <a
-                    href="magazine-2026.pdf"
-                    target="_blank"
-                    class="btn btn-primary">
-                    Read Digital Copy
-                </a>
-
-                <a
-                    href="magazine-2026.pdf"
-                    download
-                    class="btn btn-outline">
-                    Download PDF
-                </a>
-
+                <a id="featRead" href="#" target="_blank" rel="noopener" class="btn btn-primary">Read Digital Copy</a>
+                <a id="featDownload" href="#" target="_blank" rel="noopener" download class="btn btn-outline">Download PDF</a>
             </div>
-
         </div>
-
     </div>
 
 </section>
 
-
 <!-- ================= EDITIONS ================= -->
-
 <section id="editions">
 
     <div class="section-head">
-
         <div>
-
-            <div class="section-label">
-                Archive
-            </div>
-
-            <h2 class="section-title">
-                Magazine Editions
-            </h2>
-
+            <div class="section-label">Archive</div>
+            <h2 class="section-title">Magazine Editions</h2>
         </div>
-
-        <p class="section-desc">
-            Browse every issue and open its digital copy instantly.
-        </p>
-
+        <p class="section-desc">Browse every issue and open its digital copy instantly.</p>
     </div>
-
-
-    <!-- SEARCH -->
 
     <div class="search-area">
-
         <div class="search-box">
-
-            <span class="search-icon">
-                SEARCH
-            </span>
-
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search magazine editions...">
-
+            <span class="search-icon">SEARCH</span>
+            <input type="text" id="searchInput" placeholder="Search magazine editions...">
         </div>
-
     </div>
 
-
-    <!-- MAGAZINE GRID -->
-
-    <div class="magazine-grid" id="magazineGrid"></div>
+    <div class="magazine-grid" id="magazineGrid">
+        <div class="empty">Loading magazines...</div>
+    </div>
 
 </section>
-
 
 <!-- ================= DIGITAL COPY ================= -->
-
 <section id="digital" class="digital">
-
     <div class="digital-box">
-
-        <div class="section-label">
-            Digital Library
-        </div>
-
-        <h2>
-            Read. Download. Keep.
-        </h2>
-
+        <div class="section-label">Digital Library</div>
+        <h2>Read. Download. Keep.</h2>
         <p>
-            Every magazine can be published as a digital PDF.
-            Add the PDF link through the admin panel and readers
-            can open or download the complete issue.
+            Every magazine is published as a digital PDF.
+            Open or download the complete issue anytime.
         </p>
-
-        <a href="#editions" class="btn btn-primary">
-            Browse Digital Archive
-        </a>
-
+        <a href="#editions" class="btn btn-primary">Browse Digital Archive</a>
     </div>
-
 </section>
 
-
 <!-- ================= FOOTER ================= -->
-
 <footer>
-
     <div class="footer-inner">
-
         <div>
-
-            <div class="footer-title">
-                Magazine Archive
-            </div>
-
-            <div class="footer-text">
-                Digital publication archive
-            </div>
-
+            <div class="footer-title">Magazine Archive</div>
+            <div class="footer-text">Digital publication archive</div>
         </div>
-
-        <div class="footer-right">
-            © 2026 Magazine Archive
-        </div>
-
+        <div class="footer-right">© 2026 Magazine Archive</div>
     </div>
-
 </footer>
 
-
 <!-- ================= DETAILS MODAL ================= -->
-
 <div class="modal" id="detailsModal">
-
     <div class="modal-box">
 
-        <button
-            class="close"
-            onclick="closeModal()">
-            ×
-        </button>
+        <button class="close" id="closeModalBtn" type="button">×</button>
 
         <div class="modal-content">
 
             <div class="modal-cover">
-
-                <img
-                    id="modalImage"
-                    src=""
-                    alt="Magazine">
-
+                <img id="modalImage" src="" alt="Magazine">
             </div>
 
             <div class="modal-info">
-
-                <span class="badge" id="modalBadge">
-                    DIGITAL EDITION
-                </span>
-
-                <h2 id="modalTitle">
-                    Magazine
-                </h2>
+                <span class="badge">DIGITAL EDITION</span>
+                <h2 id="modalTitle">Magazine</h2>
 
                 <div class="meta">
-
-                    <span id="modalYear">
-                        2026
-                    </span>
-
-                    <span id="modalVolume">
-                        Volume 01
-                    </span>
-
+                    <span id="modalYear"></span>
+                    <span id="modalVolume"></span>
                 </div>
 
-                <p id="modalDescription">
-                    Magazine description.
-                </p>
+                <p id="modalDescription"></p>
 
                 <div class="modal-buttons">
-
-                    <a
-                        id="modalRead"
-                        href="#"
-                        target="_blank"
-                        class="btn btn-primary">
-                        Read Digital Copy
-                    </a>
-
-                    <a
-                        id="modalDownload"
-                        href="#"
-                        download
-                        class="btn btn-outline">
-                        Download PDF
-                    </a>
-
+                    <a id="modalRead" href="#" target="_blank" rel="noopener" class="btn btn-primary">Read Digital Copy</a>
+                    <a id="modalDownload" href="#" target="_blank" rel="noopener" download class="btn btn-outline">Download PDF</a>
                 </div>
-
             </div>
 
         </div>
-
     </div>
-
 </div>
 
 
-<script>
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+    initializeFirestore,
+    collection,
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
 
 /* =====================================================
-   MAGAZINE DATA
-   =====================================================
-
-   Firebase connect cheyyumbol ee array replace cheyyam.
-
-   Each magazine:
-
-   {
-       id: 1,
-       title: "Magazine Name",
-       year: "2026",
-       volume: "Volume 04",
-       description: "Description",
-       coverURL: "cover-image.jpg",
-       pdfURL: "magazine.pdf"
-   }
-
+   FIREBASE (same project as the Admin site)
 ===================================================== */
 
-const magazines = [
+const firebaseConfig = {
+    apiKey: "AIzaSyDQdds-_wrmzMn244auQ0sDcW7e6nI-ck0",
+    authDomain: "sfi-gasct.firebaseapp.com",
+    projectId: "sfi-gasct",
+    storageBucket: "sfi-gasct.firebasestorage.app",
+    messagingSenderId: "650993054573",
+    appId: "1:650993054573:web:d255e11deb46f453856064"
+};
 
-    {
-        id:1,
-        title:"The Next Chapter",
-        year:"2026",
-        volume:"Volume 04",
-        description:
-        "A premium campus publication featuring student stories, creative work, photography and memorable moments.",
-        coverURL:
-        "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=900&q=90",
-        pdfURL:"magazine-2026.pdf"
+const app = initializeApp(firebaseConfig);
+
+const db = initializeFirestore(app, {
+    experimentalAutoDetectLongPolling: true
+});
+
+
+/* =====================================================
+   STATE + HELPERS
+===================================================== */
+
+let magazines = [];
+
+const grid = document.getElementById("magazineGrid");
+const searchInput = document.getElementById("searchInput");
+
+const FALLBACK_COVER =
+"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=900&q=90";
+
+function esc(value){
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function safeURL(url){
+    const value = String(url ?? "").trim();
+    return /^https?:\/\//i.test(value) || /^[\w\-./]+$/.test(value) ? value : "#";
+}
+
+function sortMagazines(list){
+    return list.sort((a, b) => {
+        const yearDiff = (Number(b.year) || 0) - (Number(a.year) || 0);
+        if(yearDiff !== 0) return yearDiff;
+        const at = a.createdAt?.seconds || 0;
+        const bt = b.createdAt?.seconds || 0;
+        return bt - at;
+    });
+}
+
+
+/* =====================================================
+   LOAD FROM FIRESTORE (live updates)
+===================================================== */
+
+onSnapshot(
+    collection(db, "magazine_editions"),
+
+    (snapshot) => {
+        magazines = sortMagazines(
+            snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
+        );
+        renderFeatured();
+        applySearch();
     },
 
-    {
-        id:2,
-        title:"Campus Voices",
-        year:"2025",
-        volume:"Volume 03",
-        description:
-        "A collection of student voices, campus events, ideas and creative contributions.",
-        coverURL:
-        "https://images.unsplash.com/photo-1589998059171-988d887df646?auto=format&fit=crop&w=900&q=90",
-        pdfURL:"magazine-2025.pdf"
-    },
+    (error) => {
+        console.error("MAGAZINE LOAD ERROR:", error);
+        grid.innerHTML = `
+            <div class="empty">
+                Unable to load magazines right now.<br>
+                <small>${esc(error.code || error.message)}</small>
+            </div>`;
+    }
+);
 
-    {
-        id:3,
-        title:"Beyond Campus",
-        year:"2024",
-        volume:"Volume 02",
-        description:
-        "Stories and moments from another memorable academic year.",
-        coverURL:
-        "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=90",
-        pdfURL:"magazine-2024.pdf"
-    },
 
-    {
-        id:4,
-        title:"First Edition",
-        year:"2023",
-        volume:"Volume 01",
-        description:
-        "The first chapter of the digital magazine archive.",
-        coverURL:
-        "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=90",
-        pdfURL:"magazine-2023.pdf"
-    },
+/* =====================================================
+   FEATURED + HERO
+   (uses the one marked "Featured Issue", else the latest)
+===================================================== */
 
-    {
-        id:5,
-        title:"Campus Stories",
-        year:"2022",
-        volume:"Special Edition",
-        description:
-        "Special campus publication featuring events and creative works.",
-        coverURL:
-        "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=90",
-        pdfURL:"magazine-2022.pdf"
-    },
+function renderFeatured(){
 
-    {
-        id:6,
-        title:"Memories",
-        year:"2021",
-        volume:"Annual Edition",
-        description:
-        "A visual collection of important campus memories.",
-        coverURL:
-        "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=90",
-        pdfURL:"magazine-2021.pdf"
+    const section = document.getElementById("featured");
+
+    if(!magazines.length){
+        section.style.display = "none";
+        return;
     }
 
-];
+    const mag = magazines.find(m => m.featured === true) || magazines[0];
+
+    section.style.display = "";
+
+    document.getElementById("featImage").src = safeURL(mag.coverURL) || FALLBACK_COVER;
+    document.getElementById("featTitle").textContent = mag.title || "";
+    document.getElementById("featYear").textContent = mag.year || "";
+    document.getElementById("featVolume").textContent = mag.volume || "";
+    document.getElementById("featDesc").textContent = mag.description || "";
+    document.getElementById("featRead").href = safeURL(mag.pdfURL);
+    document.getElementById("featDownload").href = safeURL(mag.pdfURL);
+
+    document.getElementById("heroImage").src = safeURL(mag.coverURL) || FALLBACK_COVER;
+    document.getElementById("heroTitle").textContent = mag.title || "";
+    document.getElementById("heroDate").textContent = (mag.year ? mag.year + " EDITION" : "LATEST EDITION");
+}
 
 
 /* =====================================================
-   RENDER MAGAZINES
+   RENDER GRID
 ===================================================== */
-
-const grid =
-document.getElementById("magazineGrid");
 
 function renderMagazines(list){
 
     grid.innerHTML = "";
 
     if(list.length === 0){
-
-        grid.innerHTML = `
-            <div class="empty">
-                No magazine editions found.
-            </div>
-        `;
-
+        grid.innerHTML = `<div class="empty">No magazine editions found.</div>`;
         return;
     }
 
     list.forEach(mag => {
 
         const card = document.createElement("div");
-
         card.className = "mag-card";
 
         card.innerHTML = `
-
             <div class="card-cover">
-
-                <img
-                    src="${mag.coverURL}"
-                    alt="${mag.title}">
-
-                <div class="issue">
-                    ${mag.year}
-                </div>
-
+                <img src="${esc(safeURL(mag.coverURL))}" alt="${esc(mag.title)}" loading="lazy">
+                <div class="issue">${esc(mag.year)}</div>
             </div>
 
             <div class="card-body">
-
-                <h3>
-                    ${mag.title}
-                </h3>
-
-                <p>
-                    ${mag.volume}
-                </p>
+                <h3>${esc(mag.title)}</h3>
+                <p>${esc(mag.volume)}</p>
 
                 <div class="card-actions">
-
-                    <button
-                        class="small-btn"
-                        onclick="openDetails(${mag.id})">
-                        Details
-                    </button>
-
-                    <a
-                        href="${mag.pdfURL}"
-                        target="_blank"
-                        class="small-btn primary">
-                        Digital Copy
-                    </a>
-
+                    <button class="small-btn details-btn" type="button">Details</button>
+                    <a href="${esc(safeURL(mag.pdfURL))}" target="_blank" rel="noopener" class="small-btn primary">Digital Copy</a>
                 </div>
-
             </div>
         `;
 
+        card.querySelector(".details-btn")
+            .addEventListener("click", () => openDetails(mag.id));
+
         grid.appendChild(card);
-
     });
-
 }
-
-renderMagazines(magazines);
 
 
 /* =====================================================
    SEARCH
 ===================================================== */
 
-document
-.getElementById("searchInput")
-.addEventListener("input", function(){
+function applySearch(){
 
-    const value =
-    this.value.toLowerCase().trim();
+    const value = searchInput.value.toLowerCase().trim();
 
-    const filtered =
-    magazines.filter(mag =>
-
-        mag.title.toLowerCase().includes(value) ||
-
-        mag.year.toLowerCase().includes(value) ||
-
-        mag.volume.toLowerCase().includes(value)
-
+    const filtered = magazines.filter(mag =>
+        String(mag.title ?? "").toLowerCase().includes(value) ||
+        String(mag.year ?? "").toLowerCase().includes(value) ||
+        String(mag.volume ?? "").toLowerCase().includes(value)
     );
 
     renderMagazines(filtered);
+}
 
-});
+searchInput.addEventListener("input", applySearch);
 
 
 /* =====================================================
    MODAL
 ===================================================== */
 
+const modal = document.getElementById("detailsModal");
+
 function openDetails(id){
 
-    const mag =
-    magazines.find(item => item.id === id);
-
+    const mag = magazines.find(item => item.id === id);
     if(!mag) return;
 
-    document.getElementById("modalImage")
-        .src = mag.coverURL;
+    document.getElementById("modalImage").src = safeURL(mag.coverURL);
+    document.getElementById("modalTitle").textContent = mag.title || "";
+    document.getElementById("modalYear").textContent = mag.year || "";
+    document.getElementById("modalVolume").textContent = mag.volume || "";
+    document.getElementById("modalDescription").textContent = mag.description || "";
+    document.getElementById("modalRead").href = safeURL(mag.pdfURL);
+    document.getElementById("modalDownload").href = safeURL(mag.pdfURL);
 
-    document.getElementById("modalTitle")
-        .textContent = mag.title;
-
-    document.getElementById("modalYear")
-        .textContent = mag.year;
-
-    document.getElementById("modalVolume")
-        .textContent = mag.volume;
-
-    document.getElementById("modalDescription")
-        .textContent = mag.description;
-
-    document.getElementById("modalRead")
-        .href = mag.pdfURL;
-
-    document.getElementById("modalDownload")
-        .href = mag.pdfURL;
-
-    document
-        .getElementById("detailsModal")
-        .classList.add("show");
-
+    modal.classList.add("show");
     document.body.style.overflow = "hidden";
 }
 
-
 function closeModal(){
-
-    document
-        .getElementById("detailsModal")
-        .classList.remove("show");
-
+    modal.classList.remove("show");
     document.body.style.overflow = "";
 }
 
+document.getElementById("closeModalBtn").addEventListener("click", closeModal);
 
-document
-.getElementById("detailsModal")
-.addEventListener("click",function(e){
-
-    if(e.target === this){
-
-        closeModal();
-
-    }
-
+modal.addEventListener("click", (e) => {
+    if(e.target === modal) closeModal();
 });
 
-
-document.addEventListener("keydown",function(e){
-
-    if(e.key === "Escape"){
-
-        closeModal();
-
-    }
-
+document.addEventListener("keydown", (e) => {
+    if(e.key === "Escape") closeModal();
 });
-
-
-/* =====================================================
-   FIREBASE READY
-=====================================================
-
-   Future Firestore structure:
-
-   magazine
-      ├── featured
-      │      ├── title
-      │      ├── description
-      │      ├── year
-      │      ├── volume
-      │      ├── coverURL
-      │      └── pdfURL
-      │
-      └── editions
-             ├── title
-             ├── description
-             ├── year
-             ├── volume
-             ├── coverURL
-             └── pdfURL
-
-
-   Firebase Storage:
-
-   /magazine/covers/
-   /magazine/pdfs/
-
-===================================================== */
-
-
-/*
-Example Firebase imports:
-
-import {
-    initializeApp
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-
-import {
-    getFirestore,
-    collection,
-    getDocs
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-
-Your Firebase config goes here.
-
-const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
-};
-
-*/
 
 </script>
 
